@@ -23,7 +23,7 @@ async function check(){
  $('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('who').textContent='Signed in as '+user.email; await loadAll();
 }
 $('signin').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});authsay(error?.message||'Signed in. Checking access…');if(!error)await check()};
-$('signup').onclick=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:location.origin+location.pathname}});authsay(error?.message||(data.session?'Account created.':'Check your email to confirm your account, then tell the site owner the email address so admin access can be approved.'))};
+$('signup').onclick=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:'https://crg3-creator.github.io/ALAPHAT-VAULT-/admin.html'}});authsay(error?.message||(data.session?'Account created.':'Check your email to confirm your account, then tell the site owner the email address so admin access can be approved.'))};
 $('logout').onclick=async()=>{await supabase.auth.signOut();await check()};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['content','achievements','gallery','visitors'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab))});
 async function loadAll(){await loadContent();await loadAchievements();await loadGallery();await loadVisitors()}
