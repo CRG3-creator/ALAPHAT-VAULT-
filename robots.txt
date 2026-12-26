@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://crg3-creator.github.io/ALAPHAT-VAULT-/sitemap.xml
