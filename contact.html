@@ -145,6 +145,14 @@ grid.innerHTML="";for(const item of data){const url=client.storage.from("site-me
 </script>
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const db=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+try{const{data,error}=await db.from("site_content").select("content_value").eq("content_key","page_contact").maybeSingle();if(error)throw error;const v=data?.content_value||{};
+if(v.description){const hero=document.querySelector(".page-hero p");if(hero)hero.textContent=v.description;if("contact"==="about"){const long=document.getElementById("aboutLong");if(long)long.textContent=v.description;}if("contact"==="contact"){const details=document.getElementById("contactDetails");if(details)details.textContent=v.description;}}
+const urls=Array.isArray(v.images)?v.images:[];const grid=document.querySelector("[data-photo-grid]");if(grid){grid.innerHTML="";if(urls.length){urls.forEach((url,i)=>{const fig=document.createElement("figure");fig.className="page-photo";const img=document.createElement("img");img.src=url;img.alt="Photo "+(i+1)+" from the contact page";img.loading="lazy";const cap=document.createElement("figcaption");cap.textContent="Contact · "+(i+1);fig.append(img,cap);grid.append(fig);});}else grid.innerHTML='<div class="photo-empty">Page-specific photographs will appear here when added in the Admin dashboard.</div>';}}
+catch(e){console.error("Page content could not be loaded:",e);}
+</script>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
 const vault=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
 const wall=document.createElement("div");wall.className="ambient-photo-wall";wall.setAttribute("aria-hidden","true");document.body.prepend(wall);
 try{const{data,error}=await vault.from("gallery_items").select("image_path").eq("is_published",true).order("display_order").limit(6);
