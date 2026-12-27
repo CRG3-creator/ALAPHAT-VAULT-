@@ -149,6 +149,11 @@ grid.innerHTML="";for(const item of data){const url=client.storage.from("site-me
 </script>
 <script type="module">
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const db=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+try{const{data}=await db.from("site_content").select("content_value").eq("content_key","homepage").maybeSingle();const urls=Array.isArray(data?.content_value?.images)?data.content_value.images:[];const grid=document.querySelector("[data-photo-grid]");if(grid){grid.innerHTML="";if(urls.length){urls.forEach((url,i)=>{const fig=document.createElement("figure");fig.className="page-photo";const img=document.createElement("img");img.src=url;img.alt="Homepage photo "+(i+1);img.loading="lazy";const cap=document.createElement("figcaption");cap.textContent="From the vault · "+(i+1);fig.append(img,cap);grid.append(fig);});}else grid.innerHTML='<div class="photo-empty">Homepage photographs can be added from the Home section in Admin.</div>';}}catch(e){console.error("Homepage photos could not be loaded",e);}
+</script>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
 const vault=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
 const wall=document.createElement("div");wall.className="ambient-photo-wall";wall.setAttribute("aria-hidden","true");document.body.prepend(wall);
 try{const{data,error}=await vault.from("gallery_items").select("image_path").eq("is_published",true).order("display_order").limit(6);
