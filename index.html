@@ -120,6 +120,21 @@ footer{margin-top:20px;padding:30px 0}
 @media(max-width:700px){.wrap{width:90%}.page-hero{margin:0 calc((100% - 90vw)/ -2);padding:52px 6vw 42px}.page-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:1fr 1fr}.feature-tile{min-height:190px}.page-intro{text-align:left;padding:0}.page-intro p{margin:0}}
 @media(max-width:440px){.page-photo-grid,.feature-grid{grid-template-columns:1fr}.page-photo img{aspect-ratio:16/10}.feature-tile{min-height:0}}
 
+
+/* Soft floating photo atmosphere */
+body{position:relative;isolation:isolate}
+.ambient-photo-wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-photo{position:absolute;display:block;width:clamp(130px,19vw,270px);aspect-ratio:4/5;object-fit:cover;border-radius:24px;opacity:.17;filter:blur(8px) saturate(.82);box-shadow:0 18px 55px rgba(18,42,78,.16);will-change:transform;animation:ambient-drift 24s ease-in-out infinite alternate}
+.ambient-photo:nth-child(1){left:-3%;top:8%;transform:rotate(-11deg);animation-delay:-3s}
+.ambient-photo:nth-child(2){right:-2%;top:18%;width:clamp(150px,21vw,300px);transform:rotate(10deg);animation-delay:-11s}
+.ambient-photo:nth-child(3){left:13%;top:48%;width:clamp(110px,15vw,210px);transform:rotate(8deg);animation-delay:-7s}
+.ambient-photo:nth-child(4){right:12%;top:58%;width:clamp(120px,17vw,230px);transform:rotate(-9deg);animation-delay:-15s}
+.ambient-photo:nth-child(5){left:42%;top:-10%;width:clamp(100px,13vw,190px);transform:rotate(5deg);animation-delay:-5s}
+.ambient-photo:nth-child(6){left:48%;bottom:-15%;width:clamp(130px,18vw,250px);transform:rotate(-6deg);animation-delay:-19s}
+@keyframes ambient-drift{from{translate:0 -12px}to{translate:0 22px}}
+header,main,footer,.wrap{position:relative;z-index:1}
+@media(max-width:700px){.ambient-photo{opacity:.11;filter:blur(9px) saturate(.75);width:clamp(105px,29vw,155px)}.ambient-photo:nth-child(3){left:-5%}.ambient-photo:nth-child(4){right:-5%}.ambient-photo:nth-child(5){left:38%}}
+@media(prefers-reduced-motion:reduce){.ambient-photo{animation:none}}
 </style></head><body><div class="wrap"><header><a class="brand" href="index.html">ALAPHAT VAULT</a><nav class="page-nav" aria-label="Main navigation"><a href="index.html" data-page="home">Home</a><a href="about.html" data-page="about">About</a><a href="creativity.html" data-page="creativity">Creativity</a><a href="achievements.html" data-page="achievements">Achievements</a><a href="gallery.html" data-page="gallery">Gallery</a><a href="contact.html" data-page="contact">Contact</a></nav></header><main>
 <section class="hero"><div><div class="eyebrow" id="heroEyebrow">Personal portfolio · Uganda</div><h1><span id="heroTitle">Ideas into</span><br><span id="heroHighlight" style="color:var(--accent)">impact.</span></h1><p id="heroDescription">Welcome to ALAPHAT VAULT — a personal space for creativity, personal growth and meaningful achievement. Explore the ideas, projects and experiences that continue to shape this journey, and discover the values and ambition behind each new chapter.</p><a class="btn" id="heroButton" href="creativity.html">Explore my work ↗</a><div class="page-actions"><a href="about.html">Discover my story</a><a href="gallery.html">View photographs</a></div></div><div class="portrait" id="portrait" role="img" aria-label="Alaphat profile photo">YOUR PROFILE PHOTO<small>Profile portrait</small></div></section>
 <section class="page-content"><div class="page-intro"><div class="eyebrow">Welcome to the vault</div><h2>A place for ideas, progress and possibility.</h2><p>ALAPHAT VAULT brings different parts of a personal journey together in one place. Move through the pages to learn more about the story, explore creative work, celebrate milestones and browse photographs.</p></div><div class="feature-grid"><a class="feature-tile" href="about.html"><span class="tile-icon">✦</span><h3>My story</h3><p>Get to know the values, interests and experiences behind this personal space, and the ambitions that continue to guide the journey.</p></a><a class="feature-tile" href="creativity.html"><span class="tile-icon">◇</span><h3>Creativity & projects</h3><p>Explore ideas, digital experiments and projects shaped by curiosity, imagination and a desire to make useful things.</p></a><a class="feature-tile" href="achievements.html"><span class="tile-icon">✧</span><h3>Achievements</h3><p>Look through selected milestones that represent effort, learning, progress and moments worth remembering.</p></a><a class="feature-tile" href="gallery.html"><span class="tile-icon">▧</span><h3>Photo gallery</h3><p>Browse a growing collection of photographs and memories that add a visual dimension to the story.</p></a><a class="feature-tile" href="contact.html"><span class="tile-icon">↗</span><h3>Contact</h3><p>Find a way to connect about ideas, collaborations, opportunities or a thoughtful conversation.</p></a><article class="feature-tile"><span class="tile-icon">✦</span><h3>Always evolving</h3><p>This space will keep growing as new experiences, projects, photographs and achievements are added over time.</p></article></div>
@@ -131,4 +146,12 @@ const grids=[...document.querySelectorAll("[data-photo-grid]")];
 if(grids.length){const{data,error}=await client.from("gallery_items").select("title,image_path,alt_text").eq("is_published",true).order("display_order").limit(12);
 for(const grid of grids){if(error||!data?.length){grid.innerHTML='<div class="photo-empty">Your photographs will appear here as you add them in the Gallery manager.</div>';continue;}
 grid.innerHTML="";for(const item of data){const url=client.storage.from("site-media").getPublicUrl(item.image_path).data.publicUrl;const figure=document.createElement("figure");figure.className="page-photo";const img=document.createElement("img");img.src=url;img.alt=item.alt_text||item.title||"ALAPHAT VAULT photograph";img.loading="lazy";const cap=document.createElement("figcaption");cap.textContent=item.title||"A moment from the vault";figure.append(img,cap);grid.append(figure);}}}
+</script>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const vault=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+const wall=document.createElement("div");wall.className="ambient-photo-wall";wall.setAttribute("aria-hidden","true");document.body.prepend(wall);
+try{const{data,error}=await vault.from("gallery_items").select("image_path").eq("is_published",true).order("display_order").limit(6);
+if(!error&&data?.length){data.forEach(item=>{const src=vault.storage.from("site-media").getPublicUrl(item.image_path).data.publicUrl;const img=document.createElement("img");img.className="ambient-photo";img.src=src;img.alt="";img.loading="lazy";img.decoding="async";wall.append(img)});}
+}catch(e){wall.remove();}
 </script></body></html>
