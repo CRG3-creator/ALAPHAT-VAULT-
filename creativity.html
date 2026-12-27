@@ -124,7 +124,7 @@ footer{margin-top:20px;padding:30px 0}
 import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
 const client=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
 const grids=[...document.querySelectorAll("[data-photo-grid]")];
-if(grids.length){const{data,error}=await client.from("gallery_items").select("title,image_path,alt_text").eq("is_published",true).order("display_order").limit(6);
+if(grids.length){const{data,error}=await client.from("gallery_items").select("title,image_path,alt_text").eq("is_published",true).order("display_order").limit(12);
 for(const grid of grids){if(error||!data?.length){grid.innerHTML='<div class="photo-empty">Your photographs will appear here as you add them in the Gallery manager.</div>';continue;}
 grid.innerHTML="";for(const item of data){const url=client.storage.from("site-media").getPublicUrl(item.image_path).data.publicUrl;const figure=document.createElement("figure");figure.className="page-photo";const img=document.createElement("img");img.src=url;img.alt=item.alt_text||item.title||"ALAPHAT VAULT photograph";img.loading="lazy";const cap=document.createElement("figcaption");cap.textContent=item.title||"A moment from the vault";figure.append(img,cap);grid.append(figure);}}}
 </script></body></html>
