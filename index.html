@@ -153,7 +153,4 @@ const wall=document.createElement("div");wall.className="ambient-photo-wall";wal
 try{const{data,error}=await vault.from("gallery_items").select("image_path").eq("is_published",true).order("display_order").limit(6);
 if(!error&&data?.length){data.forEach(item=>{const src=vault.storage.from("site-media").getPublicUrl(item.image_path).data.publicUrl;const img=document.createElement("img");img.className="ambient-photo";img.src=src;img.alt="";img.loading="lazy";img.decoding="async";wall.append(img)});}
 }catch(e){wall.remove();}
-</script></body></html
-
-
-</body></html>
+</script></body></html>
