@@ -164,4 +164,30 @@ const wall=document.createElement("div");wall.className="ambient-photo-wall";wal
 try{const{data,error}=await vault.from("gallery_items").select("image_path").eq("is_published",true).order("display_order").limit(6);
 if(!error&&data?.length){data.forEach(item=>{const src=vault.storage.from("site-media").getPublicUrl(item.image_path).data.publicUrl;const img=document.createElement("img");img.className="ambient-photo";img.src=src;img.alt="";img.loading="lazy";img.decoding="async";wall.append(img)});}
 }catch(e){wall.remove();}
+</script></body></html<script type="module">import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";const s=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+const{data}=await s.from("site_content").select("content_value").eq("content_key","homepage").maybeSingle();const v=data?.content_value||{};if(v.hero_eyebrow)document.getElementById("heroEyebrow").textContent=v.hero_eyebrow;if(v.hero_title)document.getElementById("heroTitle").textContent=v.hero_title;if(v.hero_highlight)document.getElementById("heroHighlight").textContent=v.hero_highlight;if(v.hero_description)document.getElementById("heroDescription").textContent=v.hero_description;if(v.hero_button)document.getElementById("heroButton").textContent=v.hero_button;if(v.profile_image){const p=document.getElementById("portrait");p.textContent="";p.style.backgroundImage='url("'+v.profile_image+'")';p.style.backgroundSize="cover";p.style.backgroundPosition="center"}if(v.hero_image){const h=document.querySelector(".hero");h.style.backgroundImage='linear-gradient(90deg,rgba(5,10,22,.94),rgba(13,31,55,.62)),url("'+v.hero_image+'")';h.style.backgroundSize="cover";h.style.backgroundPosition="center"}</script><script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const db=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+try{const{data}=await db.from("site_content").select("content_value").eq("content_key","homepage").maybeSingle();const urls=Array.isArray(data?.content_value?.images)?data.content_value.images:[];const grid=document.querySelector("[data-photo-grid]");if(grid){grid.innerHTML="";if(urls.length){urls.forEach((url,i)=>{const fig=document.createElement("figure");fig.className="page-photo";const img=document.createElement("img");img.src=url;img.alt="Homepage photo "+(i+1);img.loading="lazy";const cap=document.createElement("figcaption");cap.textContent="From the vault · "+(i+1);fig.append(img,cap);grid.append(fig);});}else grid.innerHTML='<div class="photo-empty">Homepage photographs can be added from the Home section in Admin.</div>';}}catch(e){console.error("Homepage photos could not be loaded",e);}
+</script>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const client=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+const grids=[...document.querySelectorAll("[data-photo-grid]")];
+if(grids.length){const{data,error}=await client.from("gallery_items").select("title,image_path,alt_text").eq("is_published",true).order("display_order").limit(12);
+for(const grid of grids){if(error||!data?.length){grid.innerHTML='<div class="photo-empty">Your photographs will appear here as you add them in the Gallery manager.</div>';continue;}
+grid.innerHTML="";for(const item of data){const url=client.storage.from("site-media").getPublicUrl(item.image_path).data.publicUrl;const figure=document.createElement("figure");figure.className="page-photo";const img=document.createElement("img");img.src=url;img.alt=item.alt_text||item.title||"ALAPHAT VAULT photograph";img.loading="lazy";const cap=document.createElement("figcaption");cap.textContent=item.title||"A moment from the vault";figure.append(img,cap);grid.append(figure);}}}
+</script>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const db=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+try{const{data}=await db.from("site_content").select("content_value").eq("content_key","homepage").maybeSingle();const urls=Array.isArray(data?.content_value?.images)?data.content_value.images:[];const grid=document.querySelector("[data-photo-grid]");if(grid){grid.innerHTML="";if(urls.length){urls.forEach((url,i)=>{const fig=document.createElement("figure");fig.className="page-photo";const img=document.createElement("img");img.src=url;img.alt="Homepage photo "+(i+1);img.loading="lazy";const cap=document.createElement("figcaption");cap.textContent="From the vault · "+(i+1);fig.append(img,cap);grid.append(fig);});}else grid.innerHTML='<div class="photo-empty">Homepage photographs can be added from the Home section in Admin.</div>';}}catch(e){console.error("Homepage photos could not be loaded",e);}
+</script>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const vault=createClient("https://cdndbwsbyegkaeqweuvs.supabase.co","sb_publishable_Df3ZR0lcLu9OGTMJsiY45g_PT2LWIuO");
+const wall=document.createElement("div");wall.className="ambient-photo-wall";wall.setAttribute("aria-hidden","true");document.body.prepend(wall);
+try{const{data,error}=await vault.from("gallery_items").select("image_path").eq("is_published",true).order("display_order").limit(6);
+if(!error&&data?.length){data.forEach(item=>{const src=vault.storage.from("site-media").getPublicUrl(item.image_path).data.publicUrl;const img=document.createElement("img");img.className="ambient-photo";img.src=src;img.alt="";img.loading="lazy";img.decoding="async";wall.append(img)});}
+}catch(e){wall.remove();}
 </script></body></html>
